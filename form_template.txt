@@ -22,7 +22,7 @@
 **Part Number:** @@Part Number@@\\
 **Serial Number:** @@Serial Number@@\\
 **Firmware or OS Version:** @@Firmware or OS Version@@\\
-**PARC Tag:** @@PARC Tag@@\\
+**Asset Tag:** @@Asset Tag@@\\
 
 ----
 
@@ -79,6 +79,6 @@ Model : @@Model@@
 PartNumber : @@Part Number@@
 SerialNumber : @@Serial Number@@
 FirmwareOS : @@Firmware or OS Version@@
-PARCTag : @@PARC Tag@@
+AssetTag : @@Asset Tag@@
 Status_ : Pending
 ----   
