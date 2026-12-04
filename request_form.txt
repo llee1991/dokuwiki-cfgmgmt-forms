@@ -29,7 +29,7 @@ textbox   "Model" !
 textbox   "Part Number" !
 textbox   "Serial Number" !
 textbox   "Firmware or OS Version" !
-textbox   "PARC Tag" !
+textbox   "Asset Tag" !
 
 fieldset  ""
 
