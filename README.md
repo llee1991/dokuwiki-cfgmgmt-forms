@@ -25,12 +25,18 @@ resulting metadata is automatically listed on a dashboard datatable.
 ## Data Flow
 
 ```mermaid
-flowchart LR
-    A[request_form] -->|submit| B[form_template]
-    B -->|instantiates| C[config:requests:CR_*]
-    C -->|dataentry| D[cfgHome datatable]
-    C -->|dataentry| E[export datatable]
-``` 
+flowchart TD
+    A[User opens config:home] --> B[Clicks "Create New Change Request"]
+    B --> C[config:request_form]
+    C --> D[User fills and submits form]
+    D --> E[New CR page created<br>config:requests:CR_*]
+    E --> F[Manager opens CR page]
+    F --> G[Clicks status buttons:<br>Reviewed → Accepted → Completed]
+    G --> H[Status row appended to CR page]
+    E --> I[CR appears on dashboard datatable]
+    A --> J[Clicks "Download Table as PDF"]
+    J --> K[config:export?do=export_pdf]
+```   
 
 ## Datatable Contract
 
@@ -60,10 +66,27 @@ to `cols` in both `cfgHome.txt` and `export.txt`. All four files must be
 updated together.   
 
 
-## Requirements
+## System Requirements
 
-DokuWiki Plugins
-- [Bureaucracy](https://www.dokuwiki.org/plugin:bureaucracy) — provides `<form>` syntax with `action template` (page creation from template)
-- [Pagemod](https://www.dokuwiki.org/plugin:pagemod) — provides `<pagemod>` tag and `action pagemod` for appending status rows (depends on Bureaucracy)
-- [Data](https://www.dokuwiki.org/plugin:data) — provides `dataentry` / `datatable` blocks with `cols`, `headers`, `filter`, `sort` options
-- [DW2PDF](https://www.dokuwiki.org/plugin:dw2pdf) — provides `?do=export_pdf` for PDF export   
+- Ubuntu 22.04.5 LTS (Linux 6.8.0)
+- PHP 8.5.13
+- Apache 2 (mod_php / apache2handler)
+- DokuWiki 2026-07-14c "Mort"
+
+## Required Plugins
+
+| Plugin | Version | Purpose |
+|--------|---------|---------|
+| [Bureaucracy](https://www.dokuwiki.org/plugin:bureaucracy) | 2026-09-05 | Forms, `action template`, `action pagemod` |
+| [Data](https://www.dokuwiki.org/plugin:data) | 2026-07-03 | `dataentry` / `datatable` blocks (requires SQLite) |
+| [SQLite](https://www.dokuwiki.org/plugin:sqlite) | 2025-12-01 | Database backend for the Data plugin |
+| [DataTables](https://www.dokuwiki.org/plugin:datatables) | 2023-08-31 | Client-side table sorting/filtering |
+| [Pagemod](https://www.dokuwiki.org/plugin:pagemod) | 2014-11-10 | Inline page modification (status rows) |
+| [DW2PDF](https://www.dokuwiki.org/plugin:dw2pdf) | 2026-10-29 | `?do=export_pdf` PDF export |
+| [Date](https://www.dokuwiki.org/plugin:date) | 2016-08-28 | `{{date>...}}` timestamp syntax |
+
+## Optional / UI Enhancements
+
+| Plugin | Version | Purpose |
+|--------|---------|---------|
+| [Bureaucracy Toolbar](https://www.dokuwiki.org/plugin:bureaucracytoolbar) | 2025-09-25 | WYSIWYG toolbar on form textareas |   
