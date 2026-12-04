@@ -18,19 +18,42 @@ exported to PDF.
 
 ## Workflow
 
-```mermaid
-flowchart TD
-    A[User opens config:home] --> B[Clicks Create New Change Request]
-    B --> C[config:request_form]
-    C --> D[User fills and submits form]
-    D --> E[New CR page created<br>config:requests:CR_*]
-    E --> F[Manager opens CR page]
-    F --> G[Clicks status buttons:<br>Reviewed → Accepted → Completed]
-    G --> H[Status row appended to CR page]
-    E --> I[CR appears on dashboard datatable]
-    A --> J[Clicks Download Table as PDF]
-    J --> K[config:export?do=export_pdf]
-```   
+1. **Dashboard** — User lands on `config:home`, clicks *Create New Change Request*.
+
+   <img width="607" height="378" alt="image" src="https://github.com/user-attachments/assets/410f1873-1f53-4a8c-b8c1-63e8cc61add3" />
+
+
+2. **Submit form** — `config:request_form` collects all fields (requester,
+   change type, affected system, location, description, documentation details).
+
+   <img width="531" height="695" alt="image" src="https://github.com/user-attachments/assets/ec50e070-c7e0-428e-9203-b224eb9dc745" />
+
+
+3. **Page created** — On submit, DokuWiki clones `config:form_template` to
+   `config:requests:CR_YYYY-MM-DD_HH-MM-SS`, replacing every `@@Field@@`
+   token with the submitted value.
+
+   <img width="527" height="681" alt="image" src="https://github.com/user-attachments/assets/aa4db042-c125-4bde-a7c3-52bcfbb75ac5" />
+
+4. **Auto-listed** — The new page contains a `dataentry` block whose keys
+   match the datatable `cols`. The dashboard filter
+   (`%pageid%~config:requests:*`) picks it up with no manual linking.
+
+   <img width="454" height="130" alt="image" src="https://github.com/user-attachments/assets/92b82b10-888b-458c-bf69-9c74f4bdca9a" />
+
+6. **Status tracking** — The manager opens the CR page and clicks through
+   the status buttons: Reviewed → Accepted → Completed. Each click appends
+   a row to the status table via `pagemod`.
+
+    <img width="527" height="718" alt="image" src="https://github.com/user-attachments/assets/3287ff61-28b8-48b0-aced-88ef32464d03" />
+
+7. **Export** — From the dashboard, click *Download Table as PDF* to get
+   a clean table-only PDF (`config:export?do=export_pdf`).
+
+    <img width="526" height="218" alt="image" src="https://github.com/user-attachments/assets/4279ed09-7747-463b-bba9-5ce31d05d7d3" />
+
+   <img width="884" height="813" alt="image" src="https://github.com/user-attachments/assets/0b777202-1b55-41d6-873e-c5eb3d3f138d" />
+  
 
 ## Datatable Contract
 
