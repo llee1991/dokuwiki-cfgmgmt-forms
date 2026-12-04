@@ -30,9 +30,7 @@ flowchart LR
     B -->|instantiates| C[config:requests:CR_*]
     C -->|dataentry| D[cfgHome datatable]
     C -->|dataentry| E[export datatable]
-    C -->|pagemod| F[status table]
-    F -->|Reviewed / Accepted / Completed| C
-```  
+``` 
 
 ## Datatable Contract
 
