@@ -15,15 +15,6 @@ resulting metadata is automatically listed on a dashboard datatable.
 
 ## Workflow
 
-1. **Dashboard** — User lands on `config:home`, clicks *Create New Change Request*.
-2. **Form** — `config:request_form` collects all fields (requester, change type, affected system, location, description, documentation details).
-3. **Page creation** — On submit, DokuWiki clones `config:form_template` to `config:requests:CR_YYYY-MM-DD_HH-MM-SS`, replacing every `@@Field@@` token with the submitted value.
-4. **Auto-listing** — The new page contains a `dataentry` block whose keys match the datatable `cols`. The dashboard filter (`%pageid%~config:requests:*`) picks it up with no manual linking.
-5. **Status tracking** — The CR page has three buttons (Reviewed / Accepted / Completed). Each fires a `pagemod` that appends a row to the status table via the `<pagemod status_update>` anchor.
-6. **Export** — `config:export` renders the same datatable in isolation for clean PDF output (`?do=export_pdf`).
-
-## Data Flow
-
 ```mermaid
 flowchart TD
     A[User opens config:home] --> B[Clicks Create New Change Request]
