@@ -34,16 +34,35 @@ flowchart LR
 
 ## Datatable Contract
 
-The `dataentry` block in `form_template` and the `cols` line in both `cfgHome` and `export` must stay in sync:
+The datatable reads its cell values from the `dataentry` block in each
+CR page. Each value in the `cols` line must have a matching key in that
+block, or the column renders empty.
+
+**`cols` line** (in `cfgHome.txt` and `export.txt`):
 
     cols : %pageid%, Date, Time, Requester, ChangeType, AffectedSystem, SiteLocation
 
-Adding a column to the datatable requires a matching key in the `dataentry` block, and vice versa.
+**`dataentry` block** (in `form_template.txt`):
+
+    Date : @@Date@@
+    Time : @@TimeDisplay@@
+    Requester : @@Requester@@
+    ChangeType : @@Change Type@@
+    AffectedSystem : @@Affected System@@
+    SiteLocation : @@Site/Location@@
+
+> `%pageid%` is special — it's filled in automatically by DokuWiki, not
+> by the `dataentry` block.
+
+**To add a column:** add the key to `dataentry` in `form_template.txt`,
+add the field to the form in `request_form.txt`, and add the column name
+to `cols` in both `cfgHome.txt` and `export.txt`. All four files must be
+updated together.   
 
 
 ## Requirements
 
-- DokuWiki
+DokuWiki Plugins
 - [Bureaucracy](https://www.dokuwiki.org/plugin:bureaucracy) — provides `<form>` syntax with `action template` (page creation from template)
 - [Pagemod](https://www.dokuwiki.org/plugin:pagemod) — provides `<pagemod>` tag and `action pagemod` for appending status rows (depends on Bureaucracy)
 - [Data](https://www.dokuwiki.org/plugin:data) — provides `dataentry` / `datatable` blocks with `cols`, `headers`, `filter`, `sort` options
