@@ -1,8 +1,11 @@
 # Configuration Management Wiki
 
-A DokuWiki-based change-request (CR) tracking system. Users submit a form,
-which instantiates a templated page under `config:requests/`, and the
-resulting metadata is automatically listed on a dashboard datatable.
+A change-request (CR) tracking system built on DokuWiki.
+
+Submit a web form to log a hardware or software change. Each request gets
+its own page with a status timeline (Pending → Reviewed → Accepted →
+Completed). All requests appear on a single dashboard table that can be
+exported to PDF.   
 
 ## File Structure
 
