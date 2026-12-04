@@ -1,0 +1,9 @@
+===== Change Requests =====
+
+
+---- datatable ----
+cols    : %pageid%, Date, Time, Requester, ChangeType, AffectedSystem, SiteLocation
+headers : ID, Date, Time, Requester, Change Type, System, Location
+filter  : %pageid%~config:requests:*
+sort    : ^%lastmod%
+----   

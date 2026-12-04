@@ -1,0 +1,38 @@
+===== Submit a Change Request =====
+
+//Fill in the details below. Your request will appear in the [[config:home|management list]] if successful.// 
+
+<form>
+action template config:form_template config:requests:CR_@@Date@@_@@Time@@
+
+fieldset  "Request Details"
+
+wiki      "//Request will be timestamped: {{date>%Y-%m-%d %H:%M:%S}}//"
+
+hidden    "Date" "=%Y-%m-%d"
+hidden    "Time" "=%H-%M-%S"
+hidden    "TimeDisplay" "=%H:%M:%S"
+textbox   "Requester" !
+select    "Change Type" "New|Modify|Decommission|Emergency" !
+textbox   "Affected System" !
+textbox   "Site/Location" !
+textarea  "Description:" !
+
+fieldset  "Documentation Information"
+
+select    "Files to be sent" "Hardware List|Software List|Both|N/A" !
+textbox   "Sending Information to" !
+textbox   "Filename" !
+wiki      "//If no file is to be sent, please annotate applicable information below.//"
+textbox   "Manufacturer" !
+textbox   "Model" !
+textbox   "Part Number" !
+textbox   "Serial Number" !
+textbox   "Firmware or OS Version" !
+textbox   "PARC Tag" !
+
+fieldset  ""
+
+submit    "Submit Request"
+
+</form>   

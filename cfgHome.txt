@@ -1,0 +1,23 @@
+====== Configuration Management ======
+
+[[config:request_form | Create New Change Request]]
+
+----
+
+===== Requests =====
+
+[[config:export?do=export_pdf|Download Table as PDF]]   
+
+<datatables>
+---- datatable ----
+cols    : %pageid%, Date, Time, Requester, ChangeType, AffectedSystem, SiteLocation
+headers : ID, Date, Time, Requester, Change Type, System, Location
+filter  : %pageid%~config:requests:*
+sort    : ^%lastmod%
+----
+</datatables>
+
+----
+
+== Notes ==
+*   

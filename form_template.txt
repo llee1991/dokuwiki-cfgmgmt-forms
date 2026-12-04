@@ -1,0 +1,84 @@
+==== Change Request: CR_@@Date@@_@@Time@@ ====
+
+**Date:** @@Date@@\\
+**Time:** @@TimeDisplay@@\\
+**Requester:** @@Requester@@\\
+**Change Type:** @@Change Type@@\\
+**Affected System:** @@Affected System@@\\
+**Site/Location:** @@Site/Location@@\\
+
+**Description:**\\
+@@Description:@@   
+
+----
+
+==== Documentation Information ====
+
+**Files to be sent:** @@Files to be sent@@\\
+**Sending information to:** @@Sending Information to@@\\
+**Filename:** @@Filename@@\\
+**Manufacturer:** @@Manufacturer@@\\
+**Model:** @@Model@@\\
+**Part Number:** @@Part Number@@\\
+**Serial Number:** @@Serial Number@@\\
+**Firmware or OS Version:** @@Firmware or OS Version@@\\
+**PARC Tag:** @@PARC Tag@@\\
+
+----
+
+==== Status ====
+
+| **Status** | **By** | **Date** | **Time** |
+| Pending | -- | @@Date@@ | @@TimeDisplay@@ |
+<pagemod status_update>
+| @@Action@@ | @@User@@ | @@Date@@ | @@TimeDisplay@@ |
+</pagemod>   
+
+----
+
+==== Manager Actions ====
+
+<form>
+action pagemod config:requests:CR_@@Date@@_@@Time@@ status_update
+hidden "Action" "=Reviewed"
+hidden "User" "=@USER@"
+hidden "Date" "=@DATE@"
+hidden "Time" "=@@TimeDisplay@@"
+submit "Mark as Reviewed"
+</form>
+<form>
+action pagemod config:requests:CR_@@Date@@_@@Time@@ status_update
+hidden "Action" "=Accepted"
+hidden "User" "=@USER@"
+hidden "Date" "=@DATE@"
+hidden "Time" "=@@TimeDisplay@@"
+submit "Mark as Accepted"
+</form>
+<form>
+action pagemod config:requests:CR_@@Date@@_@@Time@@ status_update
+hidden "Action" "=Completed"
+hidden "User" "=@USER@"
+hidden "Date" "=@DATE@"
+hidden "Time" "=@@TimeDisplay@@"
+submit "Mark as Completed"
+</form>   
+
+---- dataentry ----
+Date : @@Date@@
+Time : @@TimeDisplay@@
+Requester : @@Requester@@
+ChangeType : @@Change Type@@
+AffectedSystem : @@Affected System@@
+SiteLocation : @@Site/Location@@
+Description : @@Description:@@
+FilesToSend : @@Files to be sent@@
+SendingTo : @@Sending Information to@@
+Filename : @@Filename@@
+Manufacturer : @@Manufacturer@@
+Model : @@Model@@
+PartNumber : @@Part Number@@
+SerialNumber : @@Serial Number@@
+FirmwareOS : @@Firmware or OS Version@@
+PARCTag : @@PARC Tag@@
+Status_ : Pending
+----   
