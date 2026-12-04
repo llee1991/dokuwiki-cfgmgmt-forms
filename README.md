@@ -26,7 +26,7 @@ resulting metadata is automatically listed on a dashboard datatable.
 
 ```mermaid
 flowchart TD
-    A[User opens config:home] --> B[Clicks "Create New Change Request"]
+    A[User opens config:home] --> B[Clicks Create New Change Request]
     B --> C[config:request_form]
     C --> D[User fills and submits form]
     D --> E[New CR page created<br>config:requests:CR_*]
@@ -34,7 +34,7 @@ flowchart TD
     F --> G[Clicks status buttons:<br>Reviewed → Accepted → Completed]
     G --> H[Status row appended to CR page]
     E --> I[CR appears on dashboard datatable]
-    A --> J[Clicks "Download Table as PDF"]
+    A --> J[Clicks Download Table as PDF]
     J --> K[config:export?do=export_pdf]
 ```   
 
